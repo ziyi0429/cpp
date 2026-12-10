@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tinycpp 在线编译器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>tinycpp 在线编译器</h1>
+      <p>受限 C++ 子集 → x86-64 汇编 → 可执行程序</p>
+    </header>
+
+    <section class="workspace">
+      <div class="panel">
+        <label for="source">源代码</label>
+        <textarea id="source" spellcheck="false" maxlength="65536"></textarea>
+        <button id="run" type="button">编译并运行</button>
+      </div>
+
+      <div class="panel">
+        <label for="assembly">汇编</label>
+        <textarea id="assembly" readonly></textarea>
+      </div>
+    </section>
+
+    <section class="output">
+      <h2>输出</h2>
+      <pre id="result">点击“编译并运行”开始。</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
