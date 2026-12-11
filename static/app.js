@@ -1,13 +1,14 @@
-const source = document.getElementById("source");
+import { createCppEditor } from "./vendor/editor.js";
+
 const standard = document.getElementById("standard");
 const optimization = document.getElementById("optimization");
 const stdin = document.getElementById("stdin");
 const diagnostics = document.getElementById("diagnostics");
 const result = document.getElementById("result");
 const run = document.getElementById("run");
-const compilerWorkerUrl = new URL("compiler-worker.js", document.currentScript.src);
+const compilerWorkerUrl = new URL("compiler-worker.js", import.meta.url);
 
-source.value = `#include <iostream>
+const sourceEditor = createCppEditor(document.getElementById("source-editor"), `#include <iostream>
 #include <vector>
 #include <numeric>
 
@@ -18,10 +19,11 @@ int main() {
               << '\\n';
     return 0;
 }
-`;
+`);
 
 run.addEventListener("click", () => {
-  if (new TextEncoder().encode(source.value).length > 1024 * 1024) {
+  const sourceText = sourceEditor.state.doc.toString();
+  if (new TextEncoder().encode(sourceText).length > 1024 * 1024) {
     result.textContent = "源码不能超过 1 MB。";
     return;
   }
@@ -70,7 +72,7 @@ run.addEventListener("click", () => {
     finish();
   });
   worker.postMessage({
-    source: source.value,
+    source: sourceText,
     standard: standard.value,
     optimization: optimization.value,
     stdin: stdin.value

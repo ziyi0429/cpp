@@ -42,6 +42,24 @@ textarea {
   font: 14px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
+.editor-host {
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.editor-host .cm-editor {
+  height: 100%;
+}
+
+.editor-host .cm-gutters {
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+}
+
 .options {
   display: flex;
   align-items: center;
@@ -89,4 +107,5 @@ pre {
 @media (max-width: 760px) {
   .workspace { grid-template-columns: 1fr; }
   textarea { height: 350px; }
+  .editor-host { height: 350px; }
 }

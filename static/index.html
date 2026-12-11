@@ -15,8 +15,8 @@
 
     <section class="workspace">
       <div class="panel">
-        <label for="source">源代码</label>
-        <textarea id="source" spellcheck="false" maxlength="1048576"></textarea>
+        <label id="source-label" for="source-editor">源代码</label>
+        <div id="source-editor" class="editor-host" aria-labelledby="source-label"></div>
         <div class="options">
           <label for="standard">标准</label>
           <select id="standard">
@@ -45,6 +45,6 @@
     </section>
   </main>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

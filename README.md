@@ -65,6 +65,7 @@ no compilation API or backend is used. The first compilation downloads about
 
 The browser version supports C++17, C++20 and C++23, standard-library headers,
 optimization levels, stdin, compiler diagnostics and captured program output.
+Its C++ editor provides automatic line wrapping and matching-bracket highlighting.
 It is not an unrestricted native environment: the WASI toolchain does not support
 C++ exceptions or threads, and programs cannot access arbitrary files or the
 network. Browser memory and execution time also apply. The uploaded C++ file is

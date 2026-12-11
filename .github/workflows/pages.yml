@@ -34,6 +34,8 @@ jobs:
           cache: npm
       - name: Install browser compiler
         run: npm ci
+      - name: Build source editor
+        run: npm run build:editor
       - name: Prepare local WebAssembly toolchain
         run: |
           mkdir -p static/vendor/browsercc static/vendor/wasi
