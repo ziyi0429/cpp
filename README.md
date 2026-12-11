@@ -54,3 +54,12 @@ int main() {
 ```
 
 This is a teaching compiler, not a standards-compliant C++ implementation. It currently targets x86-64 Linux and emits AT&T syntax assembly; it does not support classes, templates, pointers, floating-point values, strings, global variables, or C++ name mangling.
+
+## Browser version
+
+The `static/` directory is a standalone browser implementation. It performs lexing,
+parsing, interpretation and assembly-preview generation locally; it does not call
+any API or require a backend.
+
+GitHub Pages deploys `static/` automatically through
+`.github/workflows/pages.yml`.
