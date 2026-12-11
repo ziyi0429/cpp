@@ -16,6 +16,9 @@ concurrency:
 
 jobs:
   deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -24,6 +27,20 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install browser compiler
+        run: npm ci
+      - name: Prepare local WebAssembly toolchain
+        run: |
+          mkdir -p static/vendor/browsercc static/vendor/wasi
+          cp node_modules/browsercc/dist/{index.js,clang.js,clang.wasm,lld.js,lld.wasm,sysroot.tar} static/vendor/browsercc/
+          cp node_modules/browsercc/LICENSE static/vendor/browsercc/
+          cp node_modules/@bjorn3/browser_wasi_shim/dist/*.js static/vendor/wasi/
+          cp node_modules/@bjorn3/browser_wasi_shim/LICENSE-* static/vendor/wasi/
       - name: Upload static files
         uses: actions/upload-pages-artifact@v3
         with:

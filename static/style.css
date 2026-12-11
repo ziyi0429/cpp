@@ -42,6 +42,24 @@ textarea {
   font: 14px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
+.options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+select {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 8px;
+}
+
+textarea.stdin {
+  height: 90px;
+}
+
 button {
   align-self: flex-start;
   border: 0;
@@ -55,8 +73,6 @@ button {
 button:hover { background: #2ea043; }
 button:disabled { opacity: .6; cursor: wait; }
 
-.output { margin-top: 16px; }
-.output h2 { font-size: 18px; }
 pre {
   min-height: 90px;
   margin: 0;
@@ -67,6 +83,8 @@ pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.panel pre { flex: 1; }
 
 @media (max-width: 760px) {
   .workspace { grid-template-columns: 1fr; }

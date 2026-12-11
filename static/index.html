@@ -3,32 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>tinycpp 在线编译器</title>
+  <title>C++ 在线编译器</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <header>
-      <h1>tinycpp 在线编译器</h1>
-      <p>纯浏览器运行：词法分析 → 解析 → 解释执行，不调用任何 API</p>
+      <h1>C++ 在线编译器</h1>
+      <p>Clang / C++20 WebAssembly 工具链在浏览器本地编译和运行；首次加载需要下载工具链。</p>
     </header>
 
     <section class="workspace">
       <div class="panel">
         <label for="source">源代码</label>
-        <textarea id="source" spellcheck="false" maxlength="65536"></textarea>
+        <textarea id="source" spellcheck="false" maxlength="1048576"></textarea>
+        <div class="options">
+          <label for="standard">标准</label>
+          <select id="standard">
+            <option value="c++20" selected>C++20</option>
+            <option value="c++17">C++17</option>
+            <option value="c++23">C++23</option>
+          </select>
+          <label for="optimization">优化</label>
+          <select id="optimization">
+            <option value="-O0">关闭 (-O0)</option>
+            <option value="-O1" selected>一般 (-O1)</option>
+            <option value="-O2">较高 (-O2)</option>
+          </select>
+        </div>
+        <label for="stdin">标准输入</label>
+        <textarea id="stdin" class="stdin" spellcheck="false" placeholder="程序运行时的输入"></textarea>
         <button id="run" type="button">编译并运行</button>
       </div>
 
       <div class="panel">
-        <label for="assembly">汇编</label>
-        <textarea id="assembly" readonly></textarea>
+        <label for="diagnostics">编译诊断</label>
+        <textarea id="diagnostics" readonly></textarea>
+        <label for="result">运行结果</label>
+        <pre id="result">点击“编译并运行”开始。</pre>
       </div>
-    </section>
-
-    <section class="output">
-      <h2>输出</h2>
-      <pre id="result">点击“编译并运行”开始。</pre>
     </section>
   </main>
 

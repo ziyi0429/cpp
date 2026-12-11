@@ -57,9 +57,19 @@ This is a teaching compiler, not a standards-compliant C++ implementation. It cu
 
 ## Browser version
 
-The `static/` directory is a standalone browser implementation. It performs lexing,
-parsing, interpretation and assembly-preview generation locally; it does not call
-any API or require a backend.
+The Pages site uses Clang/LLVM compiled to WebAssembly to compile C++ locally in a
+Web Worker, then runs the resulting WASI program in the browser. The compiler
+toolchain and C++ standard library are served from this repository's Pages site;
+no compilation API or backend is used. The first compilation downloads about
+100 MB of toolchain assets, which the browser can cache for later visits.
 
-GitHub Pages deploys `static/` automatically through
-`.github/workflows/pages.yml`.
+The browser version supports C++17, C++20 and C++23, standard-library headers,
+optimization levels, stdin, compiler diagnostics and captured program output.
+It is not an unrestricted native environment: the WASI toolchain does not support
+C++ exceptions or threads, and programs cannot access arbitrary files or the
+network. Browser memory and execution time also apply. The uploaded C++ file is
+limited to 1 MB and execution is stopped after three minutes.
+
+The deployment workflow installs the pinned compiler packages from
+`package-lock.json` and stages their assets under `static/vendor/`. Those generated
+files are excluded from Git. Third-party licenses are shipped with the assets.
